@@ -1,0 +1,349 @@
+#!/usr/bin/env bash
+set -e
+
+# Base paths
+OUTDIR="$HOME/Taumata_Website_Package"
+DOCS_DIR="$HOME/Documents"
+ZIPNAME="Taumata_Website_Package.zip"
+
+echo "Creating website package at: $OUTDIR"
+
+# Make folders
+rm -rf "$OUTDIR"
+mkdir -p "$OUTDIR/images" "$OUTDIR/pdfs" "$OUTDIR/css" "$OUTDIR/js"
+
+# Write HTML pages (full content)
+cat > "$OUTDIR/index.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Taumata Resolution Partners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Taumata Logo">
+    <h1>Taumata Resolution Partners</h1>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="departments.html">Departments</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="images/hero.jpg" alt="Hero Image">
+  <div class="hero-text">
+    <h2>Your Trusted Partner in Debt Collection, Investigations & Protection</h2>
+    <p>Professional, efficient and ethical services for individuals, corporate clients, and government institutions.</p>
+    <a class="btn" href="contact.html">Request a Service</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Our Core Services</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Debt Collection & Recovery</h3>
+      <p>We help businesses collect outstanding debts professionally and lawfully.</p>
+      <a href="debt-collection.html">Learn More</a>
+    </div>
+    <div class="card">
+      <h3>Private Investigations</h3>
+      <p>We provide surveillance, background checks, fraud investigations and more.</p>
+      <a href="investigations.html">Learn More</a>
+    </div>
+    <div class="card">
+      <h3>Security Services</h3>
+      <p>Armed & unarmed guards, event security, escort services and property protection.</p>
+      <a href="security.html">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Taumata Resolution Partners. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/about.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us — Taumata Resolution Partners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><img src="images/logo.png" alt="Logo"><h1>Taumata Resolution Partners</h1></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a class="active" href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="departments.html">Departments</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="section">
+<h2>Who We Are</h2>
+<p>Taumata Resolution Partners is a South African professional service provider specializing in:</p>
+<ul>
+  <li>Debt Collection & Recovery</li>
+  <li>Private Investigations</li>
+  <li>Security Services</li>
+  <li>Youth Development</li>
+  <li>Elderly Care & Support</li>
+</ul>
+<p>Based in Mafikeng, North West Province. “Taumata” (Tau) = lion — strength and protection.</p>
+
+<h2>Mission</h2>
+<p>To provide reliable, efficient and ethical services that uplift communities while protecting clients' financial and physical wellbeing.</p>
+
+<h2>Vision & Values</h2>
+<p>To become one of South Africa’s most trusted companies in debt recovery, investigation excellence and community development.</p>
+<ul><li>Integrity</li><li>Professionalism</li><li>Confidentiality</li><li>Accountability</li><li>Community Empowerment</li></ul>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/services.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services — Taumata Resolution Partners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><img src="images/logo.png" alt="Logo"><h1>Our Services</h1></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a class="active" href="services.html">Services</a>
+    <a href="departments.html">Departments</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="section">
+<h2>Professional Services We Offer</h2>
+<div class="grid">
+<div class="card">
+<h3>Debt Collection & Recovery</h3>
+<p>Recover outstanding debts ethically and lawfully: business debts, rental arrears, school fees, municipal debt, medical & consumer credit accounts.</p>
+<a href="debt-collection.html">Read More</a>
+</div>
+
+<div class="card">
+<h3>Private Investigation</h3>
+<p>Background checks, surveillance, fraud investigations, tracing, missing persons, workplace investigation and evidence gathering.</p>
+<a href="investigations.html">Read More</a>
+</div>
+
+<div class="card">
+<h3>Security Services</h3>
+<p>Armed and unarmed guards, VIP protection, event security, CCTV monitoring and emergency response.</p>
+<a href="security.html">Read More</a>
+</div>
+</div>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/departments.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Departments — Taumata Resolution Partners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="logo"><img src="images/logo.png" alt="Logo"><h1>Our Departments</h1></div>
+<nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a class="active" href="departments.html">Departments</a><a href="contact.html">Contact</a></nav></header>
+
+<section class="section">
+<h2>Taumata Youth Development</h2>
+<p>Support for homeless, drug-affected and vulnerable youth: Temporary shelter, rehabilitation, counselling, skills training and reintegration. Global $1 fundraising model for sustainability.</p>
+
+<h2>Elderly Care Department</h2>
+<p>In-home caregiving, medication supervision, meal prep, companionship, physiotherapy referrals and home safety assessments for seniors.</p>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/investigations.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Investigations — Taumata</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><div class="logo"><img src="images/logo.png" alt="Logo"><h1>Private Investigations</h1></div>
+<nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="departments.html">Departments</a><a href="contact.html">Contact</a></nav></header>
+
+<section class="section">
+<h2>Professional Investigation Services</h2>
+<ul>
+<li>Background checks & verification</li>
+<li>Fraud investigations</li>
+<li>Infidelity investigations</li>
+<li>Workplace investigations</li>
+<li>Missing persons tracing</li>
+<li>Surveillance operations & evidence gathering</li>
+<li>Cybercrime investigations</li>
+</ul>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/debt-collection.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Debt Collection — Taumata</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><div class="logo"><img src="images/logo.png" alt="Logo"><h1>Debt Collection & Recovery</h1></div>
+<nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="departments.html">Departments</a><a href="contact.html">Contact</a></nav></header>
+
+<section class="section">
+<h2>We Recover Your Money Ethically and Professionally</h2>
+<ul>
+<li>Business debt recovery</li>
+<li>Municipal and government debt collection</li>
+<li>School fees collection</li>
+<li>Rental arrears</li>
+<li>Medical debt recovery</li>
+<li>Consumer credit collection</li>
+<li>Tracing absconded debtors</li>
+<li>Legal handover preparation</li>
+</ul>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/security.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Security Services — Taumata</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><div class="logo"><img src="images/logo.png" alt="Logo"><h1>Security Services</h1></div>
+<nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="departments.html">Departments</a><a href="contact.html">Contact</a></nav></header>
+
+<section class="section">
+<h2>Reliable Protection for People & Property</h2>
+<ul>
+<li>Armed & unarmed guards</li>
+<li>Event security</li>
+<li>VIP protection</li>
+<li>Escort services</li>
+<li>CCTV monitoring</li>
+<li>Alarm response</li>
+<li>Patrol services</li>
+</ul>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+cat > "$OUTDIR/contact.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Contact Us — Taumata</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><div class="logo"><img src="images/logo.png" alt="Logo"><h1>Contact Us</h1></div>
+<nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="departments.html">Departments</a><a class="active" href="contact.html">Contact</a></nav></header>
+
+<section class="section">
+<h2>We’re Ready to Assist You</h2>
+<p><strong>Name:</strong> Mr. Kagiso Isaac Matane</p>
+<p><strong>Phone:</strong> +27 78 813 1384</p>
+<p><strong>Email:</strong> taumataenterprise@gmail.com</p>
+<p><strong>Location:</strong> Mafikeng, North West Province, South Africa</p>
+
+<form class="contact-form">
+  <input type="text" placeholder="Full Name" required>
+  <input type="email" placeholder="Email Address" required>
+  <textarea placeholder="Your Message" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer><p>© 2025 Taumata Resolution Partners</p></footer>
+</body>
+</html>
+HTML
+
+# CSS
+cat > "$OUTDIR/css/style.css" <<'CSS'
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f5f5f5; color:#111; }
+header { background:#000; color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+header img { width:70px; height:auto; }
+nav a { color:#fff; margin-left:18px; text-decoration:none; font-weight:600; }
+.hero img { width:100%; height:400px; object-fit:cover; display:block; }
+.hero-text{ position:relative; top:-200px; text-align:center; color:#fff; }
+.btn{ background:#D4AF37; color:#000; padding:10px 18px; border-radius:6px; text-decoration:none; }
+.section { padding:40px; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.card{ background:#fff; padding:20px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+footer{ background:#000; color:#fff; text-align:center; padding:18px; margin-top:20px; }
+CSS
+
+# JS
+cat > "$OUTDIR/js/script.js" <<'JS'
+console.log("Taumata Resolution Partners website loaded");
+JS
+
+# placeholders for images and pdfs (user will replace)
+echo "PLACEHOLDER LOGO" > "$OUTDIR/images/logo.txt"
+echo "PLACEHOLDER HERO IMAGE" > "$OUTDIR/images/hero.txt"
+echo "PLACEHOLDER PDF: Business Plan" > "$OUTDIR/pdfs/Business_Plan.txt"
+
+# Create a simple PDF placeholder using text if wkhtmltopdf available (optional)
+if command -v wkhtmltopdf >/dev/null 2>&1; then
+  echo "<html><body><h1>Taumata Business Plan</h1><p>Prepared for Mr Kagiso Isaac Matane</p></body></html>" > "$OUTDIR/pdfs/business_plan.html"
+  wkhtmltopdf "$OUTDIR/pdfs/business_plan.html" "$OUTDIR/pdfs/Business_Plan.pdf"
+else
+  echo "wkhtmltopdf not found; preserving text placeholder for Business_Plan.txt"
+fi
+
+# Create ZIP and place into Documents if possible
+ZIPPATH="$DOCS_DIR/$ZIPNAME"
+if [ -d "$DOCS_DIR" ]; then
+  (cd "$OUTDIR" && zip -r "$ZIPPATH" .)
+  echo "ZIP created at: $ZIPPATH"
+else
+  ZIPPATH="$HOME/$ZIPNAME"
+  (cd "$OUTDIR" && zip -r "$ZIPPATH" .)
+  echo "Documents folder not found; ZIP created at: $ZIPPATH"
+fi
+
+echo "Done. You can upload $ZIPPATH to Netlify (drag & drop the extracted folder contents)."
